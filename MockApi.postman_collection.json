@@ -1,0 +1,321 @@
+{
+  "info": {
+    "_postman_id": "0f78b434-77bc-41cb-8c69-23061018fdc0",
+    "name": "MockApi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54375859"
+  },
+  "item": [
+    {
+      "name": "getcourses",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 50000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(50000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response contains array\" , ()=>{\r",
+              "    pm.expect(response.data).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Each item has required fields\", function () {\r",
+              "    response.data.forEach((item) => {\r",
+              "        pm.expect(item).to.have.property(\"course\");\r",
+              "        pm.expect(item).to.have.property(\"price\");\r",
+              "        pm.expect(item).to.have.property(\"category\");\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Course has valid value\", function () {\r",
+              "    response.data.forEach((item) => {\r",
+              "        pm.expect(item.course).to.be.oneOf([\r",
+              "            \"Postman\",\r",
+              "            \"SoapUI\",\r",
+              "            \"RestAssured\"\r",
+              "        ]);\r",
+              "    });\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/getCourses",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "getCourses"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "getcourses",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/getCourses",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "getCourses"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "",
+          "header": [],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\"data\": [\r\n        {\r\n            \"course\": \"Postman\",\r\n            \"price\": 150,\r\n            \"category\": \"Javascript\"\r\n        },\r\n        {\r\n            \"course\": \"SoapUI\",\r\n            \"price\": 25,\r\n            \"category\": \"Groovy\"\r\n        },\r\n        {\r\n            \"course\": \"RestAssured\",\r\n            \"price\": 100,\r\n            \"category\": \"Java\"\r\n        },\r\n        {\r\n            \"course\": \"RestAssured\",\r\n            \"price\": 100,\r\n            \"category\": \"Java\"\r\n        }\r\n    ]\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "getCoursesbyID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 2000ms\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2020);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body is correct\", function () {\r",
+              "    pm.expect(pm.response.json().course.id).to.eql(1);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/getCoursesbyID",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "getCoursesbyID"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "getCoursesbyID",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/getCoursesbyID",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "getCoursesbyID"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "",
+          "header": [],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\r\n  \"course\": {\r\n    \"id\": 1,\r\n    \"course\": \"Postman\",\r\n    \"price\": 150,\r\n    \"category\": \"Javascript\"\r\n  }\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "addCourses",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomMass = Math.floor(Math.random() * 1000);\r",
+              "\r",
+              "pm.environment.set(\"price\", randomMass);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Course exists\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.course).to.exist;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Price is a number\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.course.price).to.be.a(\"number\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"course\": \"Postman\",\r\n  \"price\": \"{{price}}\",\r\n  \"category\": \"Automation\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/addCourses",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "addCourses"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "addCourses",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"course\": \"Cypress\",\r\n  \"price\": 200,\r\n  \"category\": \"Automation\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/addCourses",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "addCourses"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "",
+          "header": [],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\r\n  \"message\": \"Course created successfully\",\r\n  \"course\": {\r\n    \"id\": 5,\r\n    \"course\": \"Cypress\",\r\n    \"price\": 200,\r\n    \"category\": \"Automation\"\r\n  }\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/deleteCourse",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "deleteCourse"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "New Request",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/deleteCourse",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "deleteCourse"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "",
+          "header": [],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\r\n  \"message\": \"Course deleted successfully\"\r\n}"
+        }
+      ]
+    }
+  ]
+}

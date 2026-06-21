@@ -1,0 +1,349 @@
+{
+  "info": {
+    "_postman_id": "e0c7b28a-e290-482e-964f-0bb18d102564",
+    "name": "LibraryAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54375859"
+  },
+  "item": [
+    {
+      "name": "Add Book",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const aisle = pm.variables.replaceIn(\"{{$randomInt}}\");\r",
+              "const isbn = \"Route\";\r",
+              "pm.globals.set(\"isbn\", isbn);\r",
+              "pm.globals.set(\"aisle\", aisle);\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Variables\r",
+              "const pmResponse = pm.response;\r",
+              "const responseTest = pm.response.to.have;\r",
+              "const responseExpect = pm.expect;\r",
+              "const response = pmResponse.json();\r",
+              "const requestBody = JSON.parse(pm.request.body.raw);\r",
+              "\r",
+              "// Status Code\r",
+              "pm.test(\"Validate response status is 200\", () => {\r",
+              "    responseTest.status(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "// Response contains Msg key\r",
+              "pm.test(\"Validate response has Msg property\", () => {\r",
+              "    responseExpect(response).to.have.property(\"Msg\");\r",
+              "});\r",
+              "\r",
+              "\r",
+              "// Validate response text checks the ID and Msg (successfully added OR Book Already Exists)\r",
+              "pm.test(\"Validate API Response\", () => {\r",
+              "\r",
+              "    const requestBody = JSON.parse(pm.request.body.raw);\r",
+              "\r",
+              "    const expectedID = requestBody.isbn + requestBody.aisle;\r",
+              "\r",
+              "    if (response.Msg === \"successfully added\") {\r",
+              "\r",
+              "        pm.expect(response.ID).to.eql(expectedID);\r",
+              "\r",
+              "    } \r",
+              "    else if (response.Msg === \"Book Already Exists\") {\r",
+              "\r",
+              "        pm.expect(response.Msg).to.eql(\"Book Already Exists\");\r",
+              "\r",
+              "    } \r",
+              "    else {\r",
+              "\r",
+              "        pm.expect.fail(\"Unexpected message: \" + response.Msg);\r",
+              "    }\r",
+              "});\r",
+              "\r",
+              "// Validate status code is in success range\r",
+              "pm.test(\"Validate response code is in success range\", () => {\r",
+              "    responseExpect(pmResponse.code).to.be.oneOf([200, 201, 204]);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "// Validate Connection Header\r",
+              "pm.test(\"Validate Connection header\", () => {\r",
+              "    responseTest.header(\"Connection\", \"Keep-Alive\");\r",
+              "});\r",
+              "\r",
+              "// Response Time\r",
+              "pm.test(\"Response time is less than 50000 ms\", () => {\r",
+              "    responseExpect(pmResponse.responseTime).to.be.below(50000);\r",
+              "});\r",
+              "\r",
+              "// Response Size\r",
+              "pm.test(\"Response size is less than 600 bytes\", () => {\r",
+              "    responseExpect(pmResponse.responseSize).to.be.below(600);\r",
+              "});\r",
+              "\r",
+              "//pm.globals.set(\"bookID\", response.ID);\r",
+              "\r",
+              "function getBookByidFormat(){\r",
+              "    const book_id = requestBody.isbn + requestBody.aisle;\r",
+              "    console.log(book_id);\r",
+              "    return book_id;\r",
+              "}\r",
+              "pm.globals.set(\"bookID\", getBookByidFormat());\r",
+              "getBookByidFormat();\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"Learn Appium Automation with Java\",\r\n    \"isbn\":\"Route\",\r\n    \"aisle\":1232001,\r\n    \"author\":\"Hanya Negm\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{URL}}/Library/Addbook.php",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "Library",
+            "Addbook.php"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBookByAuthor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const responseTest = pm.response.to.have;\r",
+              "const pmExpect = pm.expect;\r",
+              "\r",
+              "pm.test(\"Validate that response status is 200 OK\" , function (){\r",
+              "    responseTest.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response time less than 5000ms\" , ()=>{\r",
+              "    pmExpect(pm.response.responseTime).to.be.below(5000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response size less than 3m\" , function(){\r",
+              "    pmExpect(pm.response.responseSize).to.be.below(3000000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response body contains Array\" , ()=>{\r",
+              "    pmExpect(pm.response.json()).to.be.an('array');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response body contains Book Name\" , function(){\r",
+              "    pmExpect(pm.response.json()[0]).to.have.property(\"book_name\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response body contains ISBN\" , function(){\r",
+              "    pmExpect(pm.response.json()[1]).to.have.property(\"isbn\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response body contains Aisle\" , ()=>{\r",
+              "    pmExpect(pm.response.json()[2]).to.have.property(\"aisle\");\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Validate that Book Name is Learn Appium Automation with Java\", ()=>{\r",
+              "    pmExpect(pm.response.json()[0].book_name).to.eql(\"Learn Appium Automation with Java\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that ISBN is not empty\", ()=>{\r",
+              "    pmExpect(pm.response.json()[1].isbn).to.not.be.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that header contains Connection\" , function(){\r",
+              "    responseTest.header(\"Connection\", \"Keep-Alive\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{URL}}/Library/GetBook.php?AuthorName=Hanya Negm",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "Library",
+            "GetBook.php"
+          ],
+          "query": [
+            {
+              "key": "AuthorName",
+              "value": "Hanya Negm"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBokByID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Validate Book Name\", () => {\r",
+              "    pm.expect(response[0].book_name).to.eql(\"Learn Appium Automation with Java\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate Author\", () => {\r",
+              "    pm.expect(response[0].author).to.eql(\"Hanya Negm\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that header contains Connection\" , function(){\r",
+              "    pm.response.to.have.header(\"Connection\", \"Keep-Alive\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{URL}}/Library/GetBook.php?ID=Route1232001",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "Library",
+            "GetBook.php"
+          ],
+          "query": [
+            {
+              "key": "ID",
+              "value": "Route1232001"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteBook",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that response body contains msg\" , function(){\r",
+              "    pm.expect(pm.response.json()).to.have.property(\"msg\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Validate that msg is 'book is successfully deleted'\" , function(){\r",
+              "    pm.expect(pm.response.json().msg).to.eql(\"book is successfully deleted\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"ID\": \"Route1232001\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{URL}}/Library/DeleteBook.php",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "Library",
+            "DeleteBook.php"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
